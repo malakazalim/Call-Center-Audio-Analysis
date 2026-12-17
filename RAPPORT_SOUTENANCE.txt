@@ -1,0 +1,29 @@
+﻿Sujet 28 : Call Center Audio Analysis
+=====================================
+
+Ce qui est fait (conforme cahier, CPU, 4 phases)
+- Pretraitement : chargement audio (librosa si dispo, sinon wave), normalisation du gain, separation des canaux (stereo -> 2 canaux) OU analyse de 2 pistes mono agent/client.
+- Extraction : fenetres 20 ms, energie court terme (STE) + taux de passage par zero (ZCR), double seuillage adaptatif calibre sur le bruit ambiant (hysteresis).
+- Apprentissage/agregation : statistiques temporelles (durees, comptes, ratios).
+- Reconnaissance/affichage : etiquettes Parole/Silence, indicateurs texte + graphiques (forme d'onde + energie/STE avec zones de parole).
+
+Fichiers
+- Projet/src/analyze_call.py : analyse 2 canaux (agent/client ou stereo)
+- Projet/src/analyze_mono.py : analyse 1 canal (mono)
+- Projet/README.md : doc complete + resultats + limites
+- Projet/requirements.txt : numpy, matplotlib, (librosa optionnel)
+
+Commandes
+- 2 pistes : python Projet/src/analyze_call.py "archive (1)/Sample - 01/SPEAKER_00.wav" "archive (1)/Sample - 01/SPEAKER_01.wav" --out Projet/outputs --max-seconds 120
+- Mono     : python Projet/src/analyze_mono.py "archive (2)/Customer Call Center Dataset + Analysis/calls_audio/call_recording_01.wav" --out Projet/outputs_mono
+
+Resultats generes (exemples)
+- Projet/outputs_demo/resume.txt : global parole 7 %, silence 93 %, silence le plus long 106.7 s, A 84% du temps de parole (120 s).
+- Projet/outputs/resume.txt      : global parole 10 %, silence 90 %, silence le plus long 466.7 s (480 s, SP00 vs SP01).
+- Projet/outputs_mono/resume_mono.txt : parole 81 %, silence 19 %, silence le plus long 0.4 s (appel mono).
+
+Limites (a mentionner au prof)
+- Pas de verite terrain annotee => pas de F1/precision/rappel auto (extension possible).
+- Mono mixe : VAD global, pas de separation des locuteurs ; chevauchement de parole non resolu.
+- Bruit non stationnaire / locuteur tres faible peut etre sous-detecte ; seuils a calibrer.
+- Archive (1) : roles agent/client non nommes dans les donnees (choix de pistes a justifier).

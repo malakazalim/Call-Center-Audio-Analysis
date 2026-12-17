@@ -1,0 +1,4 @@
+Source: fichier mono (1 canal) - VAD STE+ZCR double seuil adaptatif
+Analyse mono sur extrait de 14.8s (sr=24000Hz, fenetre=20ms)
+[Appel 01] parole=81.3% silence=18.7% nb_silences=20 silence_max=0.42s temps_parole=12.0s
+[Resume] parole 81 %, silence 19 %, silence le plus long 0.4 s

@@ -1,0 +1,193 @@
+Cahiers des Charges Corrigés : Vision par Ordinateur & Audio (Pipelines Complets)
+Sujet 1 : Hand Gesture Recognition (Image / Vidéo)
+Base de données suggérée : Hand Gesture Recognition Dataset (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Redimensionnement des frames et conversion optionnelle en niveaux de gris pour la robustesse lumineuse.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction des coordonnées des points clés (21 repères de la main) via la bibliothèque légère MediaPipe Hands (CPU).
+3. Apprentissage / Entraînement (Learning) : Entraînement d'un classifieur SVM ou Random Forest dans Scikit-Learn sur les coordonnées normalisées.
+4. Reconnaissance / Inférence (Recognition) : Classification en temps réel des gestes (ex. poing, paume, victoire) lors de l'inférence sur CPU.
+Sujet 2 : Text Detection and Recognition in Images (Image)
+Base de données suggérée : ICDAR Robust Reading Datasets / Born in the Wild (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Binarisation adaptative et réduction du bruit par filtre gaussien sur l'image entière.
+2. Extraction de Caractéristiques (Feature Extraction) : Localisation des zones de texte par OpenCV (méthode MSER ou architecture EAST ultra-légère) et extraction des boîtes de texte.
+3. Apprentissage / Entraînement (Learning) : Utilisation d'un modèle OCR pré-entraîné léger (Tesseract OCR s'exécutant sur CPU).
+4. Reconnaissance / Inférence (Recognition) : Reconnaissance et extraction des caractères alphanumériques dans les zones de texte localisées.
+Sujet 3 : Face Detection and Tracking in Video (Image / Vidéo)
+Base de données suggérée : YouTube Faces Dataset / CelebA (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Égalisation d'histogramme pour standardiser l'éclairage des visages sur chaque frame de la vidéo.
+2. Extraction de Caractéristiques (Feature Extraction) : Détection et extraction des visages avec le classifieur Haar Cascade d'OpenCV ou le modèle DNN ultra-léger (ResNet-10 basé sur SSD).
+3. Apprentissage / Entraînement (Learning) : Initialisation d'algorithmes de tracking classiques et légers sur CPU comme KCF (Kernelized Correlation Filters) ou CSRT.
+4. Reconnaissance / Inférence (Recognition) : Suivi d'image à image en temps réel et identification de la trajectoire des visages détectés.
+Sujet 4 : OCR-Based Information Extraction from Images and PDFs (Image)
+Base de données suggérée : Receipt OCR Dataset / SROIE (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Conversion des pages PDF en images de résolution moyenne (150 DPI) et correction optionnelle de l'inclinaison.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction de tout le bloc de texte brut à l'aide de Tesseract OCR s'exécutant sur CPU.
+3. Apprentissage / Entraînement (Learning) : Modélisation par expressions régulières (Regex) en Python ou d'un classifieur de motifs textuels.
+4. Reconnaissance / Inférence (Recognition) : Recherche, extraction automatique et structuration des champs cibles (ex: Date, Total, Numéro de facture).
+Sujet 5 : Identity Verification: ID Cards and Selfies (Image)
+Base de données suggérée : LFW (Labeled Faces in the Wild) (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Détection, rognage et alignement géométrique des visages issus de la carte d'identité et du selfie avec OpenCV.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction des vecteurs de caractéristiques faciales (embeddings) à l'aide d'un modèle ultra-léger (FaceNet ou dlib ResNet 29Mo) sur CPU.
+3. Apprentissage / Entraînement (Learning) : Définition d'un seuil statistique fixe basé sur la distance euclidienne ou de cosinus sur un jeu de données de validation.
+4. Reconnaissance / Inférence (Recognition) : Calcul de distance et vérification automatique de l'identité (correspondance ou non).
+Sujet 6 : License Plate Detection and Recognition (Image)
+Base de données suggérée : Car License Plate Detection (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Redimensionnement des images à 320x320 et application d'opérations morphologiques d'ouverture/fermeture.
+2. Extraction de Caractéristiques (Feature Extraction) : Détection de la plaque par un modèle YOLOv8-nano (CPU) et segmentation des caractères par contours OpenCV.
+3. Apprentissage / Entraînement (Learning) : Entraînement d'un classifieur K-NN ou SVM (Scikit-Learn) sur les pixels ou descripteurs des caractères segmentés.
+4. Reconnaissance / Inférence (Recognition) : Reconnaissance finale de la chaîne alphanumérique de la plaque d'immatriculation.
+Sujet 7 : Traffic Sign Recognition (Image / Vidéo)
+Base de données suggérée : GTSRB (German Traffic Sign Recognition Benchmark) (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Redimensionnement des vignettes de panneaux à une taille fixe très basse (32x32 pixels) et normalisation des contrastes.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction de descripteurs de formes et contours géométriques via HOG (Histogram of Oriented Gradients).
+3. Apprentissage / Entraînement (Learning) : Entraînement d'un classifieur linéaire SVM ou Random Forest (Scikit-Learn) sur CPU.
+4. Reconnaissance / Inférence (Recognition) : Classification et reconnaissance de la classe exacte du panneau de signalisation.
+Sujet 8 : Introduction to Medical Image Processing (Image)
+Base de données suggérée : Chest X-Ray Images (Pneumonia) / Brain MRI (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Égalisation d'histogramme adaptative (CLAHE) avec OpenCV pour optimiser le contraste des structures d'intérêt.
+2. Extraction de Caractéristiques (Feature Extraction) : Calcul des descripteurs de textures ou intensités locales sur les zones d'intérêt segmentées par seuillage d'Otsu.
+3. Apprentissage / Entraînement (Learning) : Entraînement d'un classifieur de type Decision Tree ou SVM sur les statistiques de pixels extraites (Sain vs Pathologique).
+4. Reconnaissance / Inférence (Recognition) : Aide au diagnostic avec reconnaissance automatique des anomalies pulmonaires ou cérébrales.
+Sujet 9 : Human Pose Estimation with OpenPose (Image / Vidéo)
+Base de données suggérée : MPII Human Pose Dataset (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Normalisation de la résolution vidéo et filtrage temporel pour limiter le sautillement des prédictions.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction des coordonnées 3D de 33 points clés du corps via le framework léger MediaPipe Pose (BlazePose) sur CPU.
+3. Apprentissage / Entraînement (Learning) : Entraînement d'un classifieur KNN ou SVM sur la configuration géométrique des points clés pour apprendre une posture.
+4. Reconnaissance / Inférence (Recognition) : Reconnaissance en temps réel de la pose humaine (ex: debout, assis, bras levés) via une webcam.
+Sujet 10 : Object Detection and Counting with Classical Methods (Image)
+Base de données suggérée : Coins Dataset / Fruit Images for Object Detection (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Conversion en niveaux de gris et application d'un flou gaussien pour éliminer le bruit de fond.
+2. Extraction de Caractéristiques (Feature Extraction) : Seuillage binaire adaptatif et détection des contours externes avec OpenCV, filtrage par aire et circularité.
+3. Apprentissage / Entraînement (Learning) : Modélisation des critères géométriques nominaux des objets cibles (seuils de validation de forme).
+4. Reconnaissance / Inférence (Recognition) : Incrémentation d'un compteur et reconnaissance/localisation des objets valides.
+Sujet 11 : Document Perspective Correction (Image)
+Base de données suggérée : SmartDoc Dataset / Scanned Documents (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Application du filtre de Canny pour la détection de contours et lissage de l'image.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction des lignes du document par la transformée de Hough et recherche du plus grand contour quadrilatère à 4 coins.
+3. Apprentissage / Entraînement (Learning) : Calcul mathématique de la matrice de transformation perspective via OpenCV (warpPerspective).
+4. Reconnaissance / Inférence (Recognition) : Redressement automatique à plat du document pour éliminer la distorsion perspective.
+Sujet 12 : Measuring Object Dimensions in Images (Image)
+Base de données suggérée : Custom Images with Reference (ex: Coin, Card next to object)
+1. Phase de Prétraitement (Optionnelle/Standard) : Filtrage bilatéral pour préserver les contours tout en supprimant les bruits de texture de l'image.
+2. Extraction de Caractéristiques (Feature Extraction) : Détection des contours de l'objet de référence (taille connue) et de l'objet cible à mesurer via OpenCV.
+3. Apprentissage / Entraînement (Learning) : Calcul automatique du ratio dynamique 'pixels par millimètre' basé sur l'objet de référence.
+4. Reconnaissance / Inférence (Recognition) : Extraction de la boîte englobante et calcul précis des dimensions réelles de l'objet cible.
+Sujet 13 : Image Search by Visual Similarity (Image)
+Base de données suggérée : Caltech 101 / Clothing Dataset (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Conversion dans l'espace colorimétrique HSV et redimensionnement uniforme de toutes les images de la base.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction d'une signature visuelle globale combinant un histogramme de couleur HSV et des descripteurs de texture globaux.
+3. Apprentissage / Entraînement (Learning) : Indexation et stockage de ces signatures dans une matrice de caractéristiques de référence.
+4. Reconnaissance / Inférence (Recognition) : Calcul de la distance de Bhattacharyya ou euclidienne pour renvoyer les N images les plus similaires lors d'une requête.
+Sujet 14 : Image Classification with Transfer Learning (Image)
+Base de données suggérée : Cats and Dogs Mini Dataset (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Redimensionnement uniforme des images à 224x224 pixels et normalisation des canaux selon MobileNetV2.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction des caractéristiques (features) de haut niveau via le modèle MobileNetV2 (figé en mode inférence pure sur CPU).
+3. Apprentissage / Entraînement (Learning) : Entraînement d'une régression logistique ou d'un classifieur linéaire de Scikit-Learn sur les caractéristiques extraites.
+4. Reconnaissance / Inférence (Recognition) : Classification et reconnaissance de la catégorie d'image (ex: Chat ou Chien) lors de l'inférence.
+Sujet 15 : Visual Detection of Industrial Defects (Image)
+Base de données suggérée : Surface Crack Detection Dataset (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Masquage des zones hors-contexte et normalisation de la luminosité des pièces manufacturées standardisées.
+2. Extraction de Caractéristiques (Feature Extraction) : Application de filtres de Sobel/Laplacien ou de détecteurs de lignes pour isoler les cassures, rayures ou fissures.
+3. Apprentissage / Entraînement (Learning) : Seuillage statistique et comptage des pixels anormaux pour définir une frontière de tolérance géométrique.
+4. Reconnaissance / Inférence (Recognition) : Reconnaissance de l'état de la pièce et classification automatique en 'conforme' ou 'défectueuse'.
+Sujet 16 : Visual Anomaly Detection (Image)
+Base de données suggérée : MVTec AD Lite / Semi-Supervised Anomaly Detection (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Alignement spatial des images et réduction du bruit par filtre médian.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction de descripteurs locaux (ORB/SIFT) ou d'histogrammes d'intensité sur des zones spécifiques.
+3. Apprentissage / Entraînement (Learning) : Entraînement d'un modèle non-supervisé ou semi-supervisé de type One-Class SVM ou Isolation Forest (Scikit-Learn) sur les données saines.
+4. Reconnaissance / Inférence (Recognition) : Détection et reconnaissance de tout écart majeur par rapport à la distribution normale comme anomalie.
+Sujet 17 : Detection of Personal Protective Equipment (Image)
+Base de données suggérée : Hard Hat Workers Dataset (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Réduction de la résolution des images à 416x416 pixels pour optimiser les performances en temps réel.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction de cartes de caractéristiques convolutionnelles via le réseau YOLOv5-nano ou v8-nano pré-entraîné.
+3. Apprentissage / Entraînement (Learning) : Fine-tuning ou utilisation directe d'un modèle configuré pour détecter uniquement 2 à 3 classes (casque, gilet, personne).
+4. Reconnaissance / Inférence (Recognition) : Inférence sur CPU, affichage des boîtes englobantes et reconnaissance de la conformité des équipements de protection.
+Sujet 18 : Image Segmentation and Object Area Measurement (Image)
+Base de données suggérée : Microscopy Cell Images / Lung Mask (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Amélioration du contraste local et binarisation par seuillage d'Otsu pour séparer grossièrement le fond des formes.
+2. Extraction de Caractéristiques (Feature Extraction) : Segmentation précise des objets ou cellules par l'algorithme K-Means (sur les intensités de couleurs) ou Watershed d'OpenCV.
+3. Apprentissage / Entraînement (Learning) : Modélisation statistique de l'occupation spatiale (comptage du nombre total de pixels appartenant à la zone segmentée).
+4. Reconnaissance / Inférence (Recognition) : Calcul et reconnaissance du pourcentage de surface occupé ou de la densité cellulaire.
+Sujet 19 : Plant Leaf Disease Recognition (Image)
+Base de données suggérée : PlantVillage Dataset Subsample (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Segmentation de la feuille pour isoler le fond et conversion dans l'espace colorimétrique HSV.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction d'histogrammes de couleur HSV et de descripteurs de texture pour capturer les décolorations et nécrographes.
+3. Apprentissage / Entraînement (Learning) : Entraînement d'un modèle Random Forest ou SVM sur CPU avec Scikit-Learn (ex: 3 classes de pathologies).
+4. Reconnaissance / Inférence (Recognition) : Reconnaissance automatique et diagnostic de la maladie de la plante lors du test.
+Sujet 20 : Parking Space Occupancy Detection (Image / Vidéo)
+Base de données suggérée : PKLot Dataset (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Application de masques de coordonnées fixes pour découper chaque place de parking en sous-vignettes individuelles.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction de descripteurs de texture LBP (Local Binary Patterns) et de gradients HOG sur chaque vignette de place.
+3. Apprentissage / Entraînement (Learning) : Entraînement d'un classifieur linéaire SVM léger (Scikit-Learn) sur les caractéristiques extraites.
+4. Reconnaissance / Inférence (Recognition) : Classification instantanée et reconnaissance de l'état de chaque place : 'libre' ou 'occupée'.
+Sujet 21 : Vehicle Counting and Tracking (Image / Vidéo)
+Base de données suggérée : Traffic Lane Detection Video / Vehicle Detection (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Application d'un algorithme de soustraction de fond d'OpenCV (MOG2 ou KNN) pour isoler les formes en mouvement.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction des contours et calcul des centroïdes des objets en mouvement détectés.
+3. Apprentissage / Entraînement (Learning) : Définition d'une ligne virtuelle et d'un algorithme d'association basé sur la distance pour le suivi.
+4. Reconnaissance / Inférence (Recognition) : Suivi des trajectoires et incrémentation d'un compteur lors du franchissement de la ligne par un véhicule reconnu.
+Sujet 22 : Introduction to Human Action Recognition (Image / Vidéo)
+Base de données suggérée : UCF101 Action Recognition Dataset Short Extract (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Sous-échantillonnage temporel des vidéos pour maintenir une cadence fixe de frames.
+2. Extraction de Caractéristiques (Feature Extraction) : Calcul des vecteurs de flux optiques d'OpenCV (Farneback ou Lucas-Kanade) entre frames successives pour capturer la dynamique.
+3. Apprentissage / Entraînement (Learning) : Agrégation des statistiques du flux de mouvement et entraînement d'un modèle Random Forest ou SVM.
+4. Reconnaissance / Inférence (Recognition) : Reconnaissance et classification de l'action humaine représentée dans la séquence vidéo.
+Sujet 23 : Introduction to Depth Estimation and 3D Vision (Image)
+Base de données suggérée : Middlebury Stereo Dataset / KITTI Stereo (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Rectification géométrique et alignement horizontal parfait du couple d'images stéréoscopiques (gauche et droite).
+2. Extraction de Caractéristiques (Feature Extraction) : Calcul des correspondances de blocs de pixels via l'algorithme StereoBM ou StereoSGBM d'OpenCV sur CPU.
+3. Apprentissage / Entraînement (Learning) : Génération de la carte de disparité et conversion mathématique par triangulation en carte de profondeur relative.
+4. Reconnaissance / Inférence (Recognition) : Reconnaissance et estimation des distances tridimensionnelles des objets présents dans la scène.
+Sujet 24 : Silence and Voice Activity Detection (Audio)
+Base de données suggérée : LJ Speech Dataset / Voice Activity Detection (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Découpage du signal audio d'entrée en courtes fenêtres temporelles (ex. 20 ms) stables avec Librosa.
+2. Extraction de Caractéristiques (Feature Extraction) : Calcul de caractéristiques physiques clés : énergie à court terme (STE) et taux de passage par zéro (ZCR) de chaque fenêtre.
+3. Apprentissage / Entraînement (Learning) : Application d'un algorithme de seuillage adaptatif double entraîné sur des profils de bruit ambiant.
+4. Reconnaissance / Inférence (Recognition) : Reconnaissance et classification de chaque segment temporel en 'Parole' ou 'Silence'.
+Sujet 25 : Speech Recognition (Audio)
+Base de données suggérée : Mini Speech Commands Dataset (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Normalisation de l'amplitude audio et suppression du bruit de fond permanent par filtrage spectral.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction des caractéristiques acoustiques internes via l'API SpeechRecognition en Python.
+3. Apprentissage / Entraînement (Learning) : Utilisation du moteur local et hors-ligne PocketSphinx (CMU Sphinx) basé sur des modèles acoustiques/linguistiques légers.
+4. Reconnaissance / Inférence (Recognition) : Transcription et reconnaissance directe du fichier audio .wav court en chaîne de caractères textuelle.
+Sujet 26 : Speaker Recognition (Audio)
+Base de données suggérée : Speaker Recognition Dataset (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Suppression des silences initiaux/finaux (rognage) et normalisation du gain audio avec Librosa.
+2. Extraction de Caractéristiques (Feature Extraction) : Extraction des coefficients cepstraux sur l'échelle de Mel (MFCC) pour capturer les composantes de la voix.
+3. Apprentissage / Entraînement (Learning) : Entraînement d'un modèle de mélange gaussien (GMM) sous Scikit-Learn pour modéliser l'empreinte vocale de chaque locuteur.
+4. Reconnaissance / Inférence (Recognition) : Comparaison des scores de vraisemblance lors du test pour reconnaître l'identité du locuteur.
+Sujet 27 : Environmental Sound Classification (Audio)
+Base de données suggérée : ESC-50 (Dataset for Environmental Sound Classification) (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Rééchantillonnage uniforme à une fréquence fixe (ex: 16 ou 22 kHz) de tous les extraits sonores.
+2. Extraction de Caractéristiques (Feature Extraction) : Calcul des spectrogrammes de Mel et compression en vecteurs de caractéristiques statistiques moyennes (moyenne, variance).
+3. Apprentissage / Entraînement (Learning) : Entraînement d'un modèle de classification multiclasse Random Forest ou XGBoost sur CPU.
+4. Reconnaissance / Inférence (Recognition) : Reconnaissance et identification de la classe sonore environnementale (ex: Pluie, Klaxon, Applaudissements).
+Sujet 28 : Call Center Audio Analysis (Audio)
+Base de données suggérée : Customer Support Audio Call Datasets (Kaggle)
+1. Phase de Prétraitement (Optionnelle/Standard) : Démultiplexage ou séparation des canaux (Stéréo vers Mono ou Agent vs Client) pour un traitement isolé.
+2. Extraction de Caractéristiques (Feature Extraction) : Calcul combiné de la détection de silence (VAD) et de l'évolution de l'énergie acoustique moyenne au cours du temps.
+3. Apprentissage / Entraînement (Learning) : Modélisation et agrégation statistique des indicateurs métiers temporels.
+4. Reconnaissance / Inférence (Recognition) : Reconnaissance de la dynamique d'appel et affichage des indicateurs textuels (pourcentage de parole, durée des silences).
+
+Pour chaque sujet, voici où trouver les dépôts de code exacts et la documentation pour implémenter la phase d'extraction de caractéristiques :
+💻 Vision par Ordinateur (Image / Vidéo)
+•	MediaPipe (Points clés Mains & Postures - Sujets 1, 9) :
+o	Code Source GitHub - MediaPipe
+o	Documentation - Solutions Hands & Pose
+•	OpenCV (Haar Cascades, MSER, Hough, Contours - Sujets 2, 3, 10, 11, 12, 18, 21, 23) :
+o	Dépôt GitHub - OpenCV Python
+o	Tutoriels Officiels - Feature Detection & Extraction
+•	Tesseract OCR (Extraction de blocs textuels - Sujets 2, 4) :
+o	Dépôt GitHub - PyTesseract Wrapper Python
+•	Scikit-Image (Descripteurs HOG, LBP, Textures - Sujets 7, 8, 13, 16, 20) :
+o	Module d'extraction de caractéristiques - Scikit-Image Docs
+•	Ultralytics YOLO (Modèles Nano sur CPU - Sujets 6, 17) :
+o	Dépôt GitHub & Exemples de Code - YOLOv8
+•	Dlib & DeepFace (Embeddings faciaux - Sujet 5) :
+o	Dépôt GitHub - DeepFace (FaceNet & Dlib)
+🎵 Traitement Audio & Signal
+•	Librosa (MFCC, Énergie, Spectrogrammes - Sujets 24, 26, 27, 28) :
+o	Dépôt GitHub - Librosa
+o	Documentation Technique - Feature Extraction (librosa.feature)
+•	CMU PocketSphinx (Reconnaissance vocale locale - Sujet 25) :
+o	Dépôt GitHub - PocketSphinx Python
+

@@ -1,0 +1,4 @@
+Analyse sur extrait de 120s (sr=8000Hz, fenêtre=20ms)
+[Agent] parole=3.0% silence=97.0% nb_silences=13 silence_max=106.12s temps_parole=3.5s
+[Client] parole=1.0% silence=99.0% nb_silences=8 silence_max=65.92s temps_parole=1.2s
+[Ratio temps de parole] Agent=74.7% Client=25.3%

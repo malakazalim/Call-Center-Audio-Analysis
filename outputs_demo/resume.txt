@@ -1,0 +1,6 @@
+Source: deux fichiers mono (agent/client)
+Analyse sur extrait de 120.0s (sr=8000Hz, fenetre=20ms)
+[Interlocuteur A (SP00)] parole=11.8% silence=88.2% nb_silences=39 silence_max=23.56s temps_parole=14.1s
+[Interlocuteur B (SP01)] parole=2.2% silence=97.8% nb_silences=10 silence_max=106.70s temps_parole=2.7s
+[Ratio temps de parole] Interlocuteur A (SP00)=84.0% Interlocuteur B (SP01)=16.0%
+[Resume global] parole 7 %, silence 93 %, silence le plus long 106.7 s, Interlocuteur A (SP00) 84% du temps de parole

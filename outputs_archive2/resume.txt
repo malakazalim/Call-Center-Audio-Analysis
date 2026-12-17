@@ -1,0 +1,5 @@
+Analyse sur extrait de 14.8s (sr=24000Hz, fenetre=20ms)
+[Rec01] parole=81.3% silence=18.7% nb_silences=20 silence_max=0.42s temps_parole=12.0s
+[Rec02] parole=82.1% silence=17.9% nb_silences=19 silence_max=0.52s temps_parole=12.1s
+[Ratio temps de parole] Rec01=49.8% Rec02=50.2%
+[Resume global] parole 82 %, silence 18 %, silence le plus long 0.5 s, Rec01 50% du temps de parole

@@ -1,0 +1,58 @@
+Sujet 28 : Call Center Audio Analysis
+1. Présentation brève
+
+De quoi parle le projet : analyser automatiquement des enregistrements audio d'appels de centres d'appels, sans écouter chaque appel.
+
+Utilité
+
+Les centres d'appels enregistrent des milliers d'appels par jour, et personne ne peut tous les écouter.
+L'analyse permet de mesurer la qualité du service : temps de parole de l'agent et du client, silences trop longs, appels trop tendus ou trop passifs.
+Elle aide à former les agents et à repérer les appels à problème.
+
+Problématique : comment extraire automatiquement des indicateurs fiables sur le déroulement d'un appel (qui parle, combien de temps, quand il y a des silences) à partir du signal audio brut, sur un simple CPU ?
+
+Solution proposée par le cahier des charges : un pipeline en 4 phases.
+
+Prétraitement : séparer les canaux (stéréo vers mono, agent vs client) pour les traiter isolément.
+Extraction de caractéristiques : calcul combiné de la détection de silence/voix (VAD) et de l'évolution de l'énergie acoustique moyenne dans le temps.
+Apprentissage : modélisation et agrégation statistique des indicateurs métier temporels.
+Reconnaissance : reconnaissance de la dynamique d'appel et affichage d'indicateurs textuels (pourcentage de parole, durée des silences).
+2. Informations du cahier des charges à citer au prof
+Élément	Contenu
+Catégorie	Audio
+Base de données suggérée	Customer Support Audio Call Datasets (Kaggle)
+Bibliothèque principale	Librosa (MFCC, énergie, spectrogrammes)
+Ressources indiquées	Dépôt GitHub de Librosa, et sa documentation technique « Feature Extraction (librosa.feature) »
+Contrainte technique	Exécution sur CPU, sans GPU
+
+Pour la partie VAD, le sujet 24 du même document donne la méthode à reprendre :
+
+découpage en fenêtres de 20 ms avec Librosa ;
+énergie à court terme (STE) et taux de passage par zéro (ZCR) ;
+seuillage adaptatif double calibré sur le bruit ambiant ;
+classification de chaque fenêtre en « Parole » ou « Silence ».
+3. Étapes de travail
+Commencer par les données. Télécharge le dataset Kaggle, écoute quelques fichiers et vérifie leur format (mono ou stéréo, fréquence d'échantillonnage). C'est la première chose à faire, car tout dépend de lui.
+Mettre en place l'environnement : Python, Librosa, NumPy, Matplotlib.
+Prétraitement : charger l'audio, séparer les canaux agent et client, normaliser le gain.
+VAD : fenêtres de 20 ms, calcul de STE et ZCR, seuillage adaptatif, étiquette Parole/Silence par fenêtre.
+Énergie dans le temps : courbe de l'énergie moyenne de chaque canal.
+Indicateurs métier : pourcentage de parole, nombre et durée des silences, temps de parole agent vs client, silence le plus long.
+Affichage : forme d'onde avec zones colorées, plus un résumé textuel par appel.
+Évaluation et rapport : tester sur plusieurs appels, commenter les limites (bruit, voix qui se chevauchent).
+4. Objectif final
+
+À la fin, tu dois pouvoir charger un fichier d'appel et obtenir automatiquement :
+
+la segmentation parole/silence de chaque interlocuteur ;
+une courbe de l'énergie dans le temps ;
+un résumé du type « parole 72 %, silence 28 %, silence le plus long 9 s, agent 55 % du temps de parole ».
+5. Extensions optionnelles (mes suggestions, pas dans le cahier des charges)
+
+Ces ajouts renforcent le CV, mais présente-les comme des extensions, pas comme des exigences du sujet :
+
+Whisper pour transcrire les appels
+Ollama (LLM local) pour résumer ou analyser le sentiment
+Streamlit pour le dashboard
+FastAPI et Docker pour déployer le tout
+F1, précision et rappel pour évaluer le VAD

@@ -1,0 +1,6 @@
+Source: deux fichiers mono (agent/client)
+Analyse sur extrait de 480.0s (sr=8000Hz, fenetre=20ms)
+[Speaker 00] parole=18.8% silence=81.2% nb_silences=221 silence_max=23.56s temps_parole=90.4s
+[Speaker 01] parole=0.6% silence=99.4% nb_silences=10 silence_max=466.70s temps_parole=2.7s
+[Ratio temps de parole] Speaker 00=97.1% Speaker 01=2.9%
+[Resume global] parole 10 %, silence 90 %, silence le plus long 466.7 s, Speaker 00 97% du temps de parole
